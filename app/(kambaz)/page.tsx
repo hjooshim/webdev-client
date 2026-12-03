@@ -34,8 +34,8 @@ export default function Kambaz() {
           <h2 className="m-0 flex items-center gap-2 text-base font-bold"><LuUsers aria-hidden="true" /> Final project</h2>
           <p className="my-2 text-sm text-slate-700">Hyunjoo Shim · CS 5610-02 · Fall 2026</p>
           <div className="flex flex-wrap gap-x-4 text-sm">
-            <a href="https://github.com/hjooshim/webdev-client/tree/codex/pazza" className="text-blue-800">Client repository</a>
-            <a href="https://github.com/hjooshim/webdev-server/tree/codex/pazza" className="text-blue-800">API repository</a>
+            <a href="https://github.com/hjooshim/webdev-client/tree/hyunjoo-final-project" className="text-blue-800">Client repository</a>
+            <a href="https://github.com/hjooshim/webdev-server/tree/hyunjoo-final-project" className="text-blue-800">API repository</a>
           </div>
         </section>
       </div>

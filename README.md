@@ -4,7 +4,7 @@ Pazza is the course discussion board for Kambaz. Students and instructors can po
 
 **Hyunjoo Shim · CS 5610-02 · Fall 2026**
 
-[Course requirements](https://kambaz.dev/2026/fall/webdev/project/pazza) · [Express API source](https://github.com/hjooshim/webdev-server/tree/codex/pazza)
+[Course requirements](https://kambaz.dev/2026/fall/webdev/project/pazza) · [Express API source](https://github.com/hjooshim/webdev-server/tree/hyunjoo-final-project)
 
 ## Try Pazza
 
@@ -23,7 +23,7 @@ The demo environment uses fictional accounts with the shared password `PazzaDemo
 
 ## Run locally
 
-Use Node.js 22 or later, npm, and MongoDB. Check out `codex/pazza` in both repositories.
+Use Node.js 22 or later, npm, and MongoDB. Check out `hyunjoo-final-project` in both repositories.
 
 **Server** · copy `.env.example` to `.env`. Point `DATABASE_CONNECTION_STRING` at a local demo database such as `mongodb://127.0.0.1:27017/pazza_demo`. Set `PAZZA_DEMO=true` to load the demo accounts and courses on first startup.
 
@@ -42,4 +42,4 @@ npm run dev
 
 Run `npm run lint` and `npm run build` in the client. Run `npm run typecheck` and `npm test` in the API repository. The API tests use temporary MongoDB databases and accept a custom host via `TEST_DATABASE_CONNECTION_STRING`.
 
-For deployment configuration, see the [API README](https://github.com/hjooshim/webdev-server/tree/codex/pazza#deploy-pazza).
+For deployment configuration, see the [API README](https://github.com/hjooshim/webdev-server/tree/hyunjoo-final-project#deploy-pazza).
