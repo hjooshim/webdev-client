@@ -104,7 +104,7 @@ export async function updateUser(user: User & { password?: string }) {
 type Credentials = { username: string; password: string };
 
 export async function signup(credentials: Credentials) {
-  return (await api.post<User>("/users/signup", credentials)).data;
+  return (await api.post<User>("/users/register", credentials)).data;
 }
 
 export async function signin(credentials: Credentials) {

@@ -41,13 +41,13 @@ try {
   assert.ok((await request("/api/lab6/todos?completed=true")).some((row) => row._id === todo._id));
 
   const api = "/kambaz-api";
-  const signup = await request(`${api}/users/signup`, { method: "POST", status: 201, body: {
+  const signup = await request(`${api}/users/register`, { method: "POST", status: 201, body: {
     username: name, password, firstName: "A6 smoke", lastName: "Check",
   }});
   const userPath = `${api}/users/${pathId(signup._id)}`;
   created.push(userPath);
   assert.equal((await request(`${api}/users/profile`))._id, signup._id);
-  await request(`${api}/users/signup`, { method: "POST", status: 409, body: { username: name, password } });
+  await request(`${api}/users/register`, { method: "POST", status: 409, body: { username: name, password } });
   await request(`${api}/users/signin`, { method: "POST", body: { username: name, password } });
   assert.equal((await request(userPath, { method: "PUT", body: { firstName: "Mongo test", role: "ADMIN" } })).role, "STUDENT");
   const filtered = await request(`${api}/users?name=Mongo%20test&role=STUDENT`, { anonymous: true });
