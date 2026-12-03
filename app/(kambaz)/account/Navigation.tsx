@@ -8,7 +8,10 @@ export default function AccountNavigation() {
   const pathname = usePathname();
   const { currentUser } = useAccountContext();
   const links = currentUser
-    ? [{ href: "/account/profile", label: "Profile" }]
+    ? [
+        { href: "/account/profile", label: "Profile" },
+        ...(currentUser.role === "ADMIN" ? [{ href: "/account/users", label: "Users" }] : []),
+      ]
     : [
         { href: "/account/signin", label: "Sign in" },
         { href: "/account/signup", label: "Sign up" },

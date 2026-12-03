@@ -81,6 +81,22 @@ export async function addPerson(cid: string, user: User & { password: string }) 
   return (await api.post<User>(`${coursePath(cid)}/users`, user)).data;
 }
 
+export async function findUsers(filters: { role?: string; name?: string }, signal?: AbortSignal) {
+  return (await api.get<User[]>("/users", { params: filters, signal })).data;
+}
+
+export async function findUser(id: string, signal?: AbortSignal) {
+  return (await api.get<User>(userPath(id), { signal })).data;
+}
+
+export async function createUser(user: Omit<User, "_id"> & { password: string }) {
+  return (await api.post<User>("/users", user)).data;
+}
+
+export async function deleteUser(id: string) {
+  await api.delete(userPath(id));
+}
+
 export async function updateUser(user: User & { password?: string }) {
   return (await api.put<User>(userPath(user._id), user)).data;
 }

@@ -49,6 +49,13 @@ const LINKS = [
     external: false,
   },
   {
+    href: "/labs/lab6",
+    id: "wd-toc-lab6",
+    label: "Lab 6",
+    active: (pathname: string) => pathname === "/labs/lab6",
+    external: false,
+  },
+  {
     href: "/",
     id: "wd-kambaz-link",
     label: "Kambaz",
@@ -80,6 +87,13 @@ const LINKS = [
     href: "https://kambaz.dev/2026/fall/webdev/book/ch5",
     id: "wd-book-ch5-link",
     label: "Book Ch5",
+    active: () => false,
+    external: true,
+  },
+  {
+    href: "https://kambaz.dev/2026/fall/webdev/book/ch6",
+    id: "wd-book-ch6-link",
+    label: "Book Ch6",
     active: () => false,
     external: true,
   },
