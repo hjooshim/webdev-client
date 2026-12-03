@@ -1,7 +1,6 @@
-export default function Piazza() {
-  return (
-    <div id="wd-piazza">
-      <h2>Piazza</h2>
-    </div>
-  );
+import { redirect } from "next/navigation";
+
+export default async function LegacyPiazzaPage({ params }: PageProps<"/courses/[cid]/piazza">) {
+  const { cid } = await params;
+  redirect(`/courses/${encodeURIComponent(cid)}/pazza`);
 }

@@ -17,6 +17,7 @@ export default function CourseCard({
   enrolled: boolean;
   signedIn: boolean;
 }) {
+  const pazzaDemo = ["pazza-web-studio", "pazza-design-studio"].includes(course._id);
   const canOpen = !signedIn || enrolled;
   const contents = (
     <>
@@ -60,20 +61,24 @@ export default function CourseCard({
         )}
         {signedIn && (
           <>
-            <button
-              type="button"
-              onClick={onEdit}
-              className="wd-edit-course rounded border border-blue-600 px-3 py-1.5 text-sm text-blue-700"
-            >
-              Edit
-            </button>
-            <button
-              type="button"
-              onClick={onDelete}
-              className="wd-delete-course rounded bg-red-600 px-3 py-1.5 text-sm text-white"
-            >
-              Delete
-            </button>
+            {!pazzaDemo && (
+              <>
+                <button
+                  type="button"
+                  onClick={onEdit}
+                  className="wd-edit-course rounded border border-blue-600 px-3 py-1.5 text-sm text-blue-700"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={onDelete}
+                  className="wd-delete-course rounded bg-red-600 px-3 py-1.5 text-sm text-white"
+                >
+                  Delete
+                </button>
+              </>
+            )}
             <button
               type="button"
               onClick={onEnrollment}

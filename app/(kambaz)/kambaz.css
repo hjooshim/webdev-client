@@ -46,3 +46,17 @@
   border-left: 3px solid black !important;
   font-weight: 600;
 }
+
+@media (max-width: 767px) {
+  #wd-courses-navigation {
+    flex-direction: row;
+  }
+  #wd-courses-navigation > .list-group-item {
+    border-left: 0 !important;
+    border-bottom: 3px solid transparent;
+  }
+  #wd-courses-navigation > .list-group-item.active {
+    border-left: 0 !important;
+    border-bottom-color: currentColor;
+  }
+}

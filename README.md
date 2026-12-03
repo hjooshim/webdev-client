@@ -1,33 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kambaz Pazza
 
-## Run Assignment 6 locally
+Pazza is the course discussion board for Kambaz. Students and instructors can post questions and notes, answer questions, and resolve follow-up discussions. Each course has its own posts, folders, and roster.
 
-Check out `ch6` in both this repo and the
-[Express server](https://github.com/hjooshim/webdev-server/tree/ch6).
-Start MongoDB and follow the server README to configure its connection. Run
-`npm ci` and `npm run dev` in both repositories with Node.js 22 or later.
+**Hyunjoo Shim · CS 5610-02 · Fall 2026**
 
-Open [Lab 6](http://localhost:3000/labs/lab6) for the connection, todo, and
-user query exercises. The [Dashboard](http://localhost:3000/dashboard)
-uses the same server for courses, enrollments, modules, and assignments.
+[Course requirements](https://kambaz.dev/2026/fall/webdev/project/pazza) · [Express API source](https://github.com/hjooshim/webdev-server/tree/codex/pazza)
 
-Run `node scripts/verify-a6.mjs` to check the Lab 6 page and MongoDB-backed
-API workflows. Set `A6_BASE_URL` to check the public preview.
+## Try Pazza
 
-On Vercel, set `NEXT_PUBLIC_HTTP_SERVER` for the `ch6` preview to the HTTPS
-origin of the separate A6 Render service, then redeploy the preview.
+1. Sign in, open **Web Development Studio** from **Dashboard**, then choose **Pazza**.
+2. Use **All folders**, an individual folder, or **Search posts** to find a discussion. Choose **New Post** to publish a rich-text question or note to the class or to selected people.
+3. Open a question to view student and instructor answers. Use **Follow-up discussion** to start a conversation, reply to any message, or mark a thread resolved.
+4. Sign in as the instructor to open **Manage Class → Manage Folders**. Demonstrate adding, renaming, and deleting folders. **Design Studio** gives you a second board to check course isolation.
 
-## Learn More
+The demo environment uses fictional accounts with the shared password `PazzaDemo2026!`.
 
-To learn more about Next.js, take a look at the following resources:
+| Username | Role |
+| --- | --- |
+| `pazza.student` | Alex Rivera, student |
+| `pazza.instructor` | Morgan Reed, instructor |
+| `pazza.peer` | Sam Chen, a second student |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Run locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Use Node.js 22 or later, npm, and MongoDB. Check out `codex/pazza` in both repositories.
 
-## Deploy on Vercel
+**Server** · copy `.env.example` to `.env`. Point `DATABASE_CONNECTION_STRING` at a local demo database such as `mongodb://127.0.0.1:27017/pazza_demo`. Set `PAZZA_DEMO=true` to load the demo accounts and courses on first startup.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+npm ci
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Client** · run the same commands in this repository and open [localhost:3000](http://localhost:3000). The development client defaults to an API at `http://localhost:4000`.
+
+## Design and verification
+
+- **Next.js and React** render a Q&A board inside the existing course shell. Tiptap handles rich-text editing. Zustand remembers the folder and sidebar preferences for each account and course.
+- **Express** uses the existing Kambaz session to check enrollment, audience, and editing permissions. The Next.js rewrite keeps browser requests and cookies on the client origin. The API sanitizes rich text before storing it.
+- **MongoDB** stores folders by course and discussions by post. Posts store distinct viewer IDs, answers, and replies. A reply references its parent message. Folder IDs stay stable when names change. Posts remain accessible in **All folders** when their folders are deleted.
+
+Run `npm run lint` and `npm run build` in the client. Run `npm run typecheck` and `npm test` in the API repository. The API tests use temporary MongoDB databases and accept a custom host via `TEST_DATABASE_CONNECTION_STRING`.
+
+For deployment configuration, see the [API README](https://github.com/hjooshim/webdev-server/tree/codex/pazza#deploy-pazza).
