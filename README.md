@@ -11,6 +11,9 @@ Open [Lab 6](http://localhost:3000/labs/lab6) for the connection, todo, and
 user query exercises. The [Dashboard](http://localhost:3000/dashboard)
 uses the same server for courses, enrollments, modules, and assignments.
 
+Run `node scripts/verify-a6.mjs` to check the Lab 6 page and MongoDB-backed
+API workflows. Set `A6_BASE_URL` to check the public preview.
+
 On Vercel, set `NEXT_PUBLIC_HTTP_SERVER` for the `ch6` preview to the HTTPS
 origin of the separate A6 Render service, then redeploy the preview.
 
