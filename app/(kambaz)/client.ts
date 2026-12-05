@@ -1,8 +1,8 @@
 import axios from "axios";
 import type { Assignment, Course, Enrollment, Module, User } from "./store/types";
 
-const api = axios.create({ baseURL: "/kambaz-api", timeout: 30_000 });
-const coursePath = (id: string) => `/courses/${encodeURIComponent(id)}`;
+export const api = axios.create({ baseURL: "/kambaz-api", timeout: 30_000 });
+export const coursePath = (id: string) => `/courses/${encodeURIComponent(id)}`;
 const userPath = (id: string) => `/users/${encodeURIComponent(id)}`;
 
 export async function findCourses(signal?: AbortSignal) {

@@ -74,12 +74,12 @@ try {
   await request(coursePath, { method: "PUT", body: { name: `${name}-updated` } });
   assert.equal((await request(coursePath)).name, `${name}-updated`);
 
-  const module = await request(`${seedCourse}/modules`, { method: "POST", body: { name }, status: 201 });
-  const modulePath = `${api}/modules/${pathId(module._id)}`;
+  const createdModule = await request(`${seedCourse}/modules`, { method: "POST", body: { name }, status: 201 });
+  const modulePath = `${api}/modules/${pathId(createdModule._id)}`;
   created.push(modulePath);
   await request(modulePath, { method: "PUT", body: { name: `${name}-module` } });
-  assert.ok((await request(`${seedCourse}/modules`)).some((row) => row._id === module._id && row.name === `${name}-module`));
-  assert.ok(!(await request(`${otherCourse}/modules`)).some((row) => row._id === module._id));
+  assert.ok((await request(`${seedCourse}/modules`)).some((row) => row._id === createdModule._id && row.name === `${name}-module`));
+  assert.ok(!(await request(`${otherCourse}/modules`)).some((row) => row._id === createdModule._id));
 
   const assignment = await request(`${seedCourse}/assignments`, { method: "POST", body: { title: name }, status: 201 });
   const assignmentPath = `${api}/assignments/${pathId(assignment._id)}`;

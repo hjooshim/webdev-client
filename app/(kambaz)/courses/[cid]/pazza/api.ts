@@ -1,8 +1,7 @@
-import axios from "axios";
+import { api, coursePath } from "../../../client";
 import type { Board, Folder, Post, PostInput } from "./types";
 
-const api = axios.create({ baseURL: "/kambaz-api", timeout: 30_000 });
-const path = (course: string) => `/courses/${encodeURIComponent(course)}/pazza`;
+const path = (course: string) => `${coursePath(course)}/pazza`;
 const postPath = (course: string, post: string) =>
   `${path(course)}/posts/${encodeURIComponent(post)}`;
 
