@@ -63,6 +63,7 @@ export default function ManageFoldersPage() {
                 void run(() => saveFolder(course, editing.name, folder.id), () => setEditing(undefined));
               }}>
                 <input aria-label={`Rename ${folder.name}`} value={editing.name} maxLength={40} required
+                  placeholder="Enter a folder name"
                   onChange={(event) => setEditing({ id: folder.id, name: event.target.value })} />
                 <button className="pz-button pz-primary" disabled={busy || !editing.name.trim()}>Save</button>
                 <button type="button" className="pz-button" disabled={busy} onClick={() => setEditing(undefined)}>Cancel</button>
