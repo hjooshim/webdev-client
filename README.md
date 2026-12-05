@@ -34,3 +34,4 @@ A discussion board for Kambaz courses.
 
 - Run `npm run lint` and `npm run build`.
 - Follow the [API deployment steps](https://github.com/hjooshim/webdev-server/tree/hyunjoo-final-project#deploy).
+- Sign in on the preview and open Pazza to check the deployed API.
