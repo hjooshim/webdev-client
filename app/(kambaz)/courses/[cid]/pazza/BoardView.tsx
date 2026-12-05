@@ -2,8 +2,9 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { FaCaretLeft, FaCaretRight } from "react-icons/fa6";
 import {
-  LuBookOpen, LuCheckCheck, LuChevronLeft, LuChevronRight, LuCircleHelp, LuGraduationCap,
+  LuBookOpen, LuCheckCheck, LuCircleHelp, LuGraduationCap,
   LuLockKeyhole, LuMessageSquare, LuPlus, LuSearch, LuUsers,
 } from "react-icons/lu";
 import { savePost } from "./api";
@@ -13,6 +14,8 @@ import PostEditor from "./PostEditor";
 import SelectedPost from "./SelectedPost";
 import { defaultPreferences, usePreferences } from "./preferences";
 import type { Board, PostInput, PostSummary } from "./types";
+
+const noClosedGroups: string[] = [];
 
 const metrics = [
   { key: "unread", label: "Unread posts", Icon: LuBookOpen },
@@ -41,7 +44,7 @@ function ClassAtAGlance({ counts }: { counts: Board["counts"] }) {
 }
 
 function Sidebar({
-  posts, selected, query, setQuery, select, compose,
+  posts, selected, query, setQuery, select, compose, closedGroups, toggleGroup,
 }: {
   posts: PostSummary[];
   selected: string;
@@ -49,6 +52,8 @@ function Sidebar({
   setQuery: (value: string) => void;
   select: (id: string) => void;
   compose: () => void;
+  closedGroups: string[];
+  toggleGroup: (key: string) => void;
 }) {
   return (
     <aside className="pz-sidebar" id="pz-post-list" aria-label="Posts">
@@ -65,8 +70,11 @@ function Sidebar({
       <div className="pz-post-groups">
         {!posts.length && <p className="pz-empty pz-inset">No posts match this view.</p>}
         {groupByDate(posts).map(([key, group]) => (
-          <details className="pz-group" key={key} open>
-            <summary>{group.label} <span>{group.posts.length}</span></summary>
+          <details className="pz-group" key={key} open={!closedGroups.includes(key)}>
+            <summary onClick={(event) => {
+              event.preventDefault();
+              toggleGroup(key);
+            }}>{group.label} <span>{group.posts.length}</span></summary>
             <ul>
               {group.posts.map((post) => (
                 <li key={post.id}>
@@ -97,13 +105,14 @@ function Sidebar({
 export default function BoardView() {
   const { board, refresh, home } = useBoard();
   const params = useSearchParams();
-  const selection = params.get("post") ?? "";
   const [query, setQuery] = useState("");
   const [composing, setComposing] = useState(false);
-  const [listVersion, setListVersion] = useState(0);
   const key = `${board.actor.id}/${board.course.id}`;
-  const { folder: rawFolder, collapsed } = usePreferences((state) => state.byCourse[key] ?? defaultPreferences);
+  const { folder: rawFolder, collapsed, postId = "", closedGroups = noClosedGroups } =
+    usePreferences((state) => state.byCourse[key] ?? defaultPreferences);
   const update = usePreferences((state) => state.update);
+  const savedPost = board.posts.some((post) => post.id === postId) ? postId : "";
+  const selection = params.get("post") ?? savedPost;
   const folder = board.folders.some((item) => item.id === rawFolder) ? rawFolder : "";
   const search = query.trim().toLowerCase();
   const posts = board.posts.filter((post) =>
@@ -111,22 +120,25 @@ export default function BoardView() {
     (!search || [post.summary, post.preview, post.author.name].some((value) => value.toLowerCase().includes(search))),
   );
 
-  function select(id: string, replace = false) {
-    if ((!id && selection) || (id && id !== selection)) {
+  function select(id: string) {
+    update(key, { postId: id });
+    if (params.get("post") !== (id || null)) {
       const url = id ? `${home}?post=${encodeURIComponent(id)}` : home;
-      if (replace) window.history.replaceState(null, "", url);
-      else window.history.pushState(null, "", url);
+      window.history.replaceState(null, "", url);
     }
     setComposing(false);
   }
 
   async function publish(input: PostInput) {
     const next = await savePost(board.course.id, input);
-    if (folder && !next.folderIds.includes(folder)) update(key, { folder: "" });
-    setQuery("");
     await refresh();
-    setListVersion((version) => version + 1);
-    select(next.id, true);
+    update(key, {
+      folder: next.folderIds.includes(folder) ? folder : "",
+      collapsed: false,
+      closedGroups: closedGroups.filter((group) => group !== "Today"),
+    });
+    setQuery("");
+    select(next.id);
   }
 
   return (
@@ -135,7 +147,7 @@ export default function BoardView() {
         <button type="button" aria-controls="pz-post-list" aria-expanded={!collapsed}
           aria-label={collapsed ? "Show post list" : "Hide post list"}
           onClick={() => update(key, { collapsed: !collapsed })}>
-          {collapsed ? <LuChevronRight aria-hidden="true" /> : <LuChevronLeft aria-hidden="true" />}
+          {collapsed ? <FaCaretRight aria-hidden="true" /> : <FaCaretLeft aria-hidden="true" />}
         </button>
         <div className="pz-filter-items" role="group" aria-label="Folders">
           <button type="button" aria-pressed={!folder} onClick={() => update(key, { folder: "" })}>All folders</button>
@@ -147,14 +159,19 @@ export default function BoardView() {
         </div>
       </div>
       <div className={`pz-body${collapsed ? " pz-sidebar-hidden" : ""}`}>
-        {!collapsed && <Sidebar key={listVersion} posts={posts} selected={composing ? "" : selection}
+        {!collapsed && <Sidebar posts={posts} selected={composing ? "" : selection}
+          closedGroups={closedGroups} toggleGroup={(group) => update(key, {
+            closedGroups: closedGroups.includes(group)
+              ? closedGroups.filter((item) => item !== group)
+              : [...closedGroups, group],
+          })}
           query={query} setQuery={setQuery} select={select} compose={() => {
             select("");
             setComposing(true);
           }} />}
         <div className="pz-reader">
           {composing ? <PostEditor folder={folder} onSave={publish} onCancel={() => setComposing(false)} />
-            : selection ? <SelectedPost key={selection} id={selection} back={() => select("", true)} />
+            : selection ? <SelectedPost key={selection} id={selection} back={() => select("")} />
             : <ClassAtAGlance counts={board.counts} />}
         </div>
       </div>

@@ -1,10 +1,10 @@
 # Kambaz Pazza
 
-Hyunjoo Shim · CS 5610-02 · Fall 2026
+Shim, Hyunjoo · CS 5610-02 · Fall 2026
 
 A discussion board for Kambaz courses.
 
-[Vercel preview](https://webdev-client-git-hyunjoo-final-project-web-dev-5610.vercel.app/) · [API repository](https://github.com/hjooshim/webdev-server/tree/hyunjoo-final-project) · [Project requirements](https://kambaz.dev/2026/fall/webdev/project/pazza)
+[Vercel preview](https://webdev-client-git-hyunjoo-final-project-web-dev-5610.vercel.app/) · [API repository](https://github.com/hjooshim/webdev-server/tree/hyunjoo-final-project) · [Grading checklist](https://kambaz.dev/2026/fall/webdev/project/pazza/checklist)
 
 ## Run locally
 

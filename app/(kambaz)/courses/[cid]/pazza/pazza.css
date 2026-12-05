@@ -123,7 +123,10 @@
 .pz-menu button { display: block; width: 100%; padding: 0.3rem 0.5rem; color: var(--pz-ink); border: 0; border-radius: 0.25rem; background: transparent; text-align: left; }
 .pz-menu button:hover { background: var(--pz-light); }
 
-.pz form { display: grid; gap: 0.75rem; }
+.pz form, .pz-post-fields { display: grid; gap: 0.75rem; }
+.pz-type-tabs { display: flex; gap: 0.85rem; border-bottom: 1px solid var(--pz-line); }
+.pz-type-tabs button { background: transparent; color: var(--pz-muted); border: 0; border-bottom: 3px solid transparent; padding: 0.35rem 0.2rem; }
+.pz-type-tabs button[aria-selected="true"] { border-color: var(--pz-accent); color: var(--pz-accent); font-weight: 700; }
 .pz fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
 .pz legend, .pz-field > span, .pz-field > label { font-weight: 700; font-size: 0.87rem; }
 .pz legend { margin-bottom: 0.4rem; }

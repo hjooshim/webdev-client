@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-type Preferences = { folder: string; collapsed: boolean };
+type Preferences = { folder: string; collapsed: boolean; postId?: string; closedGroups?: string[] };
 export const defaultPreferences: Preferences = { folder: "", collapsed: false };
 
 type State = {

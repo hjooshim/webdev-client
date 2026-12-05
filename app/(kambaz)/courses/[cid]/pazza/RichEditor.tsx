@@ -35,7 +35,7 @@ export default function RichEditor({
     editorProps: {
       attributes: {
         role: "textbox", "aria-label": label, "aria-multiline": "true",
-        "data-placeholder": hint,
+        "data-placeholder": hint, "aria-placeholder": hint, "aria-required": "true",
       },
     },
     onUpdate: ({ editor }) => onChange(editor.isEmpty ? "" : editor.getHTML()),
