@@ -1,6 +1,8 @@
-import { redirect } from "next/navigation";
-
-export default async function ManageClassPage({ params }: PageProps<"/courses/[cid]/pazza/manage">) {
-  const { cid } = await params;
-  redirect(`/courses/${encodeURIComponent(cid)}/pazza/manage/folders`);
+export default function ManageClassPage() {
+  return (
+    <section className="pz-manage pz-inset">
+      <h2>Manage Class</h2>
+      <p>Choose a tab above. Manage Folders adds, renames, and deletes this course’s folders.</p>
+    </section>
+  );
 }

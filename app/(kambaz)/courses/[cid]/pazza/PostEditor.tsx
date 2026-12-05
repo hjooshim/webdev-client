@@ -98,7 +98,7 @@ export default function PostEditor({ post, folder, onSave, onCancel }: {
               ))}
             </div>
             {submitted && needsFolder && <p className="pz-error" role="alert">Select at least one folder.</p>}
-            {board.actor.instructor && <Link href={`${home}/manage`}>Manage and reorder folders</Link>}
+            {board.actor.instructor && <Link href={`${home}/manage/folders`}>Manage and reorder folders</Link>}
           </fieldset>
           <label className="pz-field">
             <span>Summary <small>{summary.length}/100</small></span>

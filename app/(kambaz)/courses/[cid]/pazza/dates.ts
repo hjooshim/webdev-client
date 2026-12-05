@@ -1,9 +1,5 @@
 import type { PostSummary } from "./types";
 
-export const formatTime = (value: string) => new Intl.DateTimeFormat(undefined, {
-  hour: "numeric", minute: "2-digit",
-}).format(new Date(value));
-
 export const formatTimestamp = (value: string) => new Intl.DateTimeFormat(undefined, {
   dateStyle: "medium", timeStyle: "short",
 }).format(new Date(value));
@@ -15,6 +11,13 @@ function addDays(date: Date, days: number) {
   const result = new Date(date);
   result.setDate(result.getDate() + days);
   return result;
+}
+
+// Today and Yesterday show the clock time; older posts show their date.
+export function formatTime(value: string, now = new Date()) {
+  const date = new Date(value);
+  if (date.getTime() < addDays(dayStart(now), -1).getTime()) return shortDate(date);
+  return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(date);
 }
 
 const startOfWeek = (date: Date) => addDays(date, -((date.getDay() + 6) % 7));

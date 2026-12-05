@@ -196,4 +196,5 @@
 }
 
 .pz-manage-tabs { padding: 0.5rem 1.55rem 0; border-bottom: 1px solid var(--pz-line); }
-.pz-manage-tabs a { display: inline-block; border-bottom: 2px solid var(--pz-accent); padding: 0.35rem 0; font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.pz-manage-tabs a { display: inline-block; border-bottom: 2px solid transparent; padding: 0.35rem 0; color: var(--pz-muted); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.pz-manage-tabs a[aria-current] { border-color: var(--pz-accent); color: var(--pz-accent); }
