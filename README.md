@@ -22,7 +22,7 @@ A discussion board for Kambaz courses.
 - Filter by folder or search. Use **New Post** to send a rich-text question or note to the class or to selected people.
 - Open a question to answer it. Use **Follow-up discussion** to reply or mark a thread resolved.
 - As the instructor, open **Manage Class → Manage Folders** to add, rename, or delete a folder.
-- Open **Design Studio → Pazza** to see a separate board.
+- As `pazza.student` or `pazza.instructor`, open **Design Studio → Pazza** to see a separate board.
 
 ## Design
 
